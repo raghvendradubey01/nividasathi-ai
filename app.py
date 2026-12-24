@@ -32,8 +32,8 @@ async def analyze(file: UploadFile = File(...), profile: Optional[str] = Form(de
     raw = await file.read()
     if not raw:
         raise HTTPException(status_code=400, detail="The uploaded PDF is empty.")
-    if len(raw) > 20 * 1024 * 1024:
-        raise HTTPException(status_code=413, detail="PDF exceeds the 20 MB limit.")
+    if len(raw) > 4 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="PDF exceeds the 4 MB limit (serverless request limit).")
     try:
         company = json.loads(profile) if profile else {}
         if not isinstance(company, dict):
