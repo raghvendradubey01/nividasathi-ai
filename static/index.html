@@ -12,7 +12,7 @@
 <body>
 <header class="topbar">
   <a class="brand" href="/" aria-label="NividaSathi home"><span class="brand-mark">न</span><span class="brand-name">NividaSathi<span class="brand-ai">AI</span><small>TENDER INTELLIGENCE</small></span></a>
-  <nav class="top-nav"><a class="nav-active" href="#workspace">Workspace</a><a href="#how-it-works">How it works</a><a href="#about">About</a></nav>
+  <nav class="top-nav"><a class="nav-active" href="#workspace">Workspace</a><a href="#how-it-works">How it works</a><a href="#results">About</a></nav>
   <div class="top-right"><span class="secure-label"><i></i> Secure workspace</span><span class="avatar">MS</span></div>
 </header>
 <main class="shell">
@@ -56,13 +56,22 @@
     </aside>
   </section>
   <section id="how-it-works" class="how-strip"><div><span class="section-kicker">SIMPLE BY DESIGN</span><h2>From document to direction.</h2></div><div class="how-step"><span>1</span><b>Upload</b><small>Add a searchable tender PDF</small></div><div class="how-step"><span>2</span><b>Understand</b><small>Review clauses with page evidence</small></div><div class="how-step"><span>3</span><b>Prepare</b><small>Check gaps before you proceed</small></div></section>
-  <section id="about" class="results" hidden>
-    <div class="results-head"><div><div class="step">ANALYSIS REPORT</div><h2 id="result-title">Tender review</h2><p id="result-subtitle"></p></div><button id="download-btn" class="secondary">Download report ↓</button></div>
-    <div id="stats" class="stats"></div>
-    <div class="tabs"><button class="tab active" data-tab="findings">Findings</button><button class="tab" data-tab="dates">Date mentions</button><button class="tab" data-tab="checks">Profile comparison</button></div>
-    <div class="filter-row"><input id="search" placeholder="Search findings..."><select id="category-filter"><option value="">All categories</option></select></div>
-    <div id="findings-view" class="result-list"></div><div id="dates-view" class="result-list" hidden></div><div id="checks-view" class="result-list" hidden></div>
-    <p class="disclaimer">Automated screening can miss or misread clauses. Confirm all findings against the full tender document, schedules and corrigenda before bidding.</p>
+  <section id="results" class="results dashboard" hidden>
+    <div class="dashboard-heading"><div><div class="step">TENDER INTELLIGENCE / ANALYSIS</div><h2 id="result-title">Tender review</h2><p id="result-subtitle"></p></div><div class="dashboard-actions"><span class="review-status"><i></i> ANALYSIS COMPLETE</span><button id="download-btn" class="secondary">Export report ↓</button></div></div>
+    <div class="dashboard-grid">
+      <aside class="dash-sidebar"><div class="dash-file"><span class="dash-file-icon">PDF</span><div><b id="dash-filename">Tender document</b><small id="dash-pages">Document overview</small></div></div><div class="dash-nav-label">WORKSPACE</div><button class="dash-nav active" data-tab="overview"><span>◫</span> Overview</button><button class="dash-nav" data-tab="findings"><span>⌕</span> Clause library <i id="nav-findings-count">0</i></button><button class="dash-nav" data-tab="dates"><span>◷</span> Important dates <i id="nav-dates-count">0</i></button><button class="dash-nav" data-tab="checks"><span>✓</span> Profile comparison <i id="nav-checks-count">0</i></button><div class="dash-sidebar-note"><span>✳</span><b>Stay evidence-led</b><small>Every detected item includes its source page. Verify against the original tender.</small></div></aside>
+      <div class="dash-main">
+        <div id="overview-view" class="dash-view">
+          <div class="overview-banner"><div><span class="banner-kicker">YOUR TENDER AT A GLANCE</span><h3>Know what needs your attention.</h3><p>Automated screening has organised text matches and date mentions from your document.</p></div><div class="banner-seal">✓</div></div>
+          <div id="stats" class="stats"></div>
+          <div class="overview-columns"><div class="dash-card"><div class="dash-card-head"><div><b>Requirements by category</b><small>Keyword-matched clauses</small></div><span>↗</span></div><div id="category-breakdown" class="category-breakdown"></div></div><div class="dash-card"><div class="dash-card-head"><div><b>Review checklist</b><small>Suggested next steps</small></div><span>☷</span></div><div class="next-steps"><div><i>01</i><span><b>Review eligibility</b><small>Confirm every qualification condition.</small></span></div><div><i>02</i><span><b>Verify financial terms</b><small>Check turnover, EMD and fee clauses.</small></span></div><div><i>03</i><span><b>Prepare documents</b><small>Cross-check certificates and declarations.</small></span></div></div></div></div>
+        </div>
+        <div id="findings-view" class="dash-view" hidden><div class="view-heading"><div><h3>Clause library</h3><p>Detected tender clauses with their original page references.</p></div></div><div class="filter-row"><input id="search" placeholder="Search clauses or keywords..."><select id="category-filter"><option value="">All categories</option></select></div><div id="findings-list" class="result-list"></div></div>
+        <div id="dates-view" class="dash-view" hidden><div class="view-heading"><div><h3>Important date mentions</h3><p>Date-shaped text found in the tender. Confirm each date's purpose in context.</p></div></div><div id="dates-list" class="result-list"></div></div>
+        <div id="checks-view" class="dash-view" hidden><div class="view-heading"><div><h3>Business profile comparison</h3><p>Preliminary numeric comparisons against detected requirements.</p></div><span class="prelim-label">PRELIMINARY ONLY</span></div><div id="checks-list" class="result-list"></div></div>
+        <p class="disclaimer">Important: this is an informational screening aid, not legal advice or an official eligibility decision. Keyword matching may miss or misread clauses. Check the complete tender, schedules and latest corrigenda before bidding.</p>
+      </div>
+    </div>
   </section>
   <footer><span>© 2026 NividaSathi AI <i>·</i> Built for India's MSMEs</span><span>Clarity for smaller businesses.</span></footer>
 </main>
