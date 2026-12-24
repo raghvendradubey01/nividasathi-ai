@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10251f">
+  <meta name="description" content="Evidence-backed tender clarity for India's MSMEs.">
+  <title>NividaSathi AI — Tender clarity for MSMEs</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/"><span class="brand-mark">N</span><span>NividaSathi <b>AI</b></span></a><span class="top-note">Built for India's MSMEs</span></header>
+<main class="shell">
+  <section class="hero"><div class="eyebrow">TENDER CLARITY, NOT GUESSWORK</div><h1>Understand the tender.<br><em>Prepare with confidence.</em></h1><p>Upload a tender PDF. Get page-linked clauses, deadline mentions and a preliminary comparison with your business profile — without an AI API key.</p><div class="trust"><span>● Evidence-linked</span><span>● Private by design</span><span>● Human-reviewed</span></div></section>
+  <section class="workspace">
+    <form id="analyze-form" class="panel">
+      <div class="panel-head"><div><div class="step">STEP 01</div><h2>Your business profile</h2></div><span class="optional">Optional, improves comparison</span></div>
+      <div class="fields">
+        <label>Business name<input name="business_name" placeholder="e.g. Shree Enterprises"></label>
+        <label>Annual turnover (₹)<input name="annual_turnover_inr" type="number" min="0" placeholder="e.g. 4500000"></label>
+        <label>Years of experience<input name="years_experience" type="number" min="0" placeholder="e.g. 4"></label>
+        <label class="check"><input name="udyam_registered" type="checkbox"> Udyam registered</label>
+        <label class="check"><input name="gst_registered" type="checkbox"> GST registered</label>
+        <label class="check"><input name="has_similar_work" type="checkbox"> Similar work completed</label>
+        <label class="check"><input name="has_iso_certificate" type="checkbox"> ISO certificate available</label>
+      </div>
+      <div class="panel-head upload-head"><div><div class="step">STEP 02</div><h2>Upload tender document</h2></div><span class="optional">PDF · Max 20 MB</span></div>
+      <label class="dropzone" id="dropzone"><input id="pdf-file" type="file" accept="application/pdf,.pdf" required><span class="upload-icon">↑</span><strong id="file-label">Choose a tender PDF</strong><small>or drag and drop it here</small></label>
+      <button id="submit-btn" type="submit">Analyze tender <span>→</span></button>
+      <p class="privacy">Your PDF is processed in memory for this request and is not saved by this app.</p>
+      <div id="error" class="error" role="alert" hidden></div>
+    </form>
+    <aside class="side-note"><div class="side-icon">✳</div><h3>What you'll get</h3><ul><li>Eligibility and experience clauses</li><li>Turnover, EMD and fee mentions</li><li>Documents and technical requirements</li><li>Dates with page context</li><li>Preliminary profile gap indicators</li></ul><div class="side-warning"><b>Important</b><p>Not legal advice or a final eligibility decision. Always verify the original tender and corrigenda.</p></div></aside>
+  </section>
+  <section id="results" class="results" hidden>
+    <div class="results-head"><div><div class="step">ANALYSIS REPORT</div><h2 id="result-title">Tender review</h2><p id="result-subtitle"></p></div><button id="download-btn" class="secondary">Download JSON ↓</button></div>
+    <div id="stats" class="stats"></div>
+    <div class="tabs"><button class="tab active" data-tab="findings">Findings</button><button class="tab" data-tab="dates">Date mentions</button><button class="tab" data-tab="checks">Profile comparison</button></div>
+    <div class="filter-row"><input id="search" placeholder="Search findings..."><select id="category-filter"><option value="">All categories</option></select></div>
+    <div id="findings-view" class="result-list"></div><div id="dates-view" class="result-list" hidden></div><div id="checks-view" class="result-list" hidden></div>
+    <p class="disclaimer">Automated screening can miss or misread clauses. Confirm all findings against the full tender document, schedules and corrigenda before bidding.</p>
+  </section>
+  <footer><span>© 2026 NividaSathi AI</span><span>Clarity for smaller businesses.</span></footer>
+</main>
+<script src="/static/app.js"></script>
+</body></html>
