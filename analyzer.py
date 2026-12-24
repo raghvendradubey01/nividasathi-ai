@@ -1,6 +1,5 @@
 import re
 from collections import Counter
-from datetime import datetime
 from io import BytesIO
 
 import fitz
@@ -10,7 +9,7 @@ CATEGORIES = {
     "Experience": ["experience", "similar work", "completed work", "work order", "completion certificate", "years of experience"],
     "Financial": ["turnover", "annual average", "net worth", "audited balance sheet", "financial year"],
     "EMD / Security": ["earnest money", "emd", "bid security", "performance security", "security deposit"],
-    "Fees": [" tender fee", "document fee", "processing fee", "cost of tender"],
+    "Fees": ["tender fee", "document fee", "processing fee", "cost of tender"],
     "Documents": ["documents required", "upload", "certificate", "gst", "pan", "udyam", "undertaking", "declaration"],
     "Technical": ["technical specification", "technical requirement", "compliance", "specification", "scope of work"],
     "Penalties": ["liquidated damages", "penalty", "termination", "forfeiture", "late delivery"],
