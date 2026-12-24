@@ -3,12 +3,6 @@
   "builds": [
     { "src": "api/index.py", "use": "@vercel/python" }
   ],
-  "functions": {
-    "api/index.py": {
-      "includeFiles": "static/**",
-      "maxDuration": 30
-    }
-  },
   "routes": [
     { "src": "/(.*)", "dest": "api/index.py" }
   ]
