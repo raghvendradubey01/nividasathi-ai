@@ -4,7 +4,7 @@ fileInput.addEventListener('change',()=>{fileLabel.textContent=fileInput.files[0
 ['dragenter','dragover'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.style.borderColor='#1f6049';}));
 ['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.style.borderColor='#b7cbbd';}));
 drop.addEventListener('drop',ev=>{const f=ev.dataTransfer.files[0];if(f){const dt=new DataTransfer();dt.items.add(f);fileInput.files=dt.files;fileLabel.textContent=f.name;}});
-form.addEventListener('submit',async ev=>{ev.preventDefault();errorBox.hidden=true;const file=fileInput.files[0];if(!file)return showError('Please select a PDF first.');if(file.size>20*1024*1024)return showError('PDF exceeds the 20 MB limit.');
+form.addEventListener('submit',async ev=>{ev.preventDefault();errorBox.hidden=true;const file=fileInput.files[0];if(!file)return showError('Please select a PDF first.');if(file.size>4*1024*1024)return showError('PDF exceeds the 4 MB Vercel limit.');
 const profile={};for(const [key,value] of new FormData(form).entries()){if(key==='file')continue;if(['udyam_registered','gst_registered','has_similar_work','has_iso_certificate'].includes(key))profile[key]=true;else if(value!=='')profile[key]=['annual_turnover_inr','years_experience'].includes(key)?Number(value):value;}
 for(const key of ['udyam_registered','gst_registered','has_similar_work','has_iso_certificate'])if(!profile[key])profile[key]=false;
 const data=new FormData();data.append('file',file);data.append('profile',JSON.stringify(profile));submit.disabled=true;submit.textContent='Analyzing tender…';
